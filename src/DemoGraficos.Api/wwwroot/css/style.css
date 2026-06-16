@@ -1,0 +1,296 @@
+/* =============================================================================
+   Estilos generales — look sencillo tipo tarea de universidad
+   ============================================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  overflow: hidden;
+  background: #fff;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Canvas 3D a pantalla completa; el 2D se superpone solo en cap. 3 */
+#canvas3d {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#canvas3d.oculto {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#canvas2d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: none;
+}
+
+#canvas2d.visible {
+  display: block;
+}
+
+/* Paneles blancos a los lados (info + teoría) */
+.panel {
+  position: fixed;
+  top: 8px;
+  z-index: 10;
+  width: 230px;
+  padding: 8px;
+  background: #fff;
+  border: 2px solid #000;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.panel:not(.panel-teoria) {
+  left: 8px;
+}
+
+.panel .nota {
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.panel pre {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  border: 1px solid #000;
+  padding: 4px;
+  margin-top: 4px;
+  overflow: auto;
+  background: #fff;
+}
+
+.panel:not(.panel-teoria) pre {
+  max-height: 85px;
+}
+
+.paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 4px;
+}
+
+.paleta-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #333;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.paleta-btn:hover {
+  outline: 2px solid #000;
+}
+
+.paleta-btn.activo {
+  outline: 3px solid #000;
+  box-shadow: 0 0 0 1px #fff inset;
+}
+
+#colorNombre {
+  font-size: 11px;
+  color: #444;
+}
+
+.ctrl-extra {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #999;
+  font-size: 12px;
+}
+
+.ctrl-extra input[type="range"] {
+  width: 100%;
+  margin: 4px 0;
+}
+
+.panel small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+/* panel didactico derecha */
+.panel-teoria {
+  right: 8px;
+  left: auto;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  background: #fffff0;
+}
+
+.panel-teoria .tema-label {
+  font-size: 11px;
+  margin-top: 8px;
+  color: #333;
+}
+
+.panel-teoria .tema {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.panel-teoria .formula {
+  max-height: 95px;
+  background: #f0f0ff;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.panel-teoria .explica {
+  font-size: 12px;
+  margin-top: 4px;
+  color: #222;
+}
+
+.panel-teoria .sep {
+  border: none;
+  border-top: 1px dashed #666;
+  margin: 8px 0;
+}
+
+.panel-teoria .live {
+  max-height: 130px;
+  background: #e8ffe8;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  font-size: 11px;
+}
+
+.panel-teoria .ves {
+  font-size: 12px;
+  margin-top: 6px;
+  padding: 4px;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+/* Barra inferior oscura con los botones numerados (2 filas, 24 etapas) */
+.dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  gap: 4px;
+  padding: 6px 8px 8px;
+  background: linear-gradient(0deg, rgba(20, 22, 35, 0.97) 0%, rgba(20, 22, 35, 0.85) 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 42vh;
+  scroll-padding-inline: 8px;
+}
+
+.dock-btn {
+  flex: 0 0 calc((100% - 4px * 11) / 12);
+  min-width: 58px;
+  max-width: 88px;
+  padding: 4px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: rgba(30, 32, 50, 0.85);
+  color: #eee;
+  cursor: pointer;
+  font-family: Tahoma, Arial, sans-serif;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.dock-btn:hover {
+  border-color: rgba(110, 200, 255, 0.5);
+}
+
+.dock-btn.active {
+  border-color: #6ec8ff;
+  background: rgba(50, 80, 120, 0.9);
+}
+
+.dock-num {
+  display: block;
+  font-size: 9px;
+  color: #6ec8ff;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.dock-title {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .dock-btn {
+    flex: 0 0 calc((100% - 4px * 9) / 10);
+    min-width: 52px;
+    max-width: 96px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dock-btn {
+    flex: 0 0 calc((100% - 4px * 7) / 8);
+    min-width: 48px;
+  }
+
+  .panel-teoria {
+    top: auto;
+    bottom: 118px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-height: 28vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .dock-btn {
+    flex: 0 0 calc((100% - 4px * 5) / 6);
+    min-width: 44px;
+    max-width: none;
+  }
+
+  .dock-title {
+    font-size: 9px;
+  }
+
+  .panel:not(.panel-teoria) {
+    width: auto;
+    right: 8px;
+    max-height: 20vh;
+    overflow: auto;
+  }
+
+  .panel-teoria {
+    bottom: 128px;
+    max-height: 24vh;
+  }
+}

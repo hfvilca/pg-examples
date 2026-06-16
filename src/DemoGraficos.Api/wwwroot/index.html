@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <!--
+    Página principal del demo de gráficos.
+    - canvas3d: escena Three.js (3D)
+    - canvas2d: dibujo plano (capítulo 3)
+    - paneles laterales: datos del API y teoría
+    - dock: botones de las 24 etapas
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practica Graficos</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="canvas3d"></canvas>
+      <canvas id="canvas2d" hidden></canvas>
+
+      <div class="panel">
+        <b>Practica de Graficos</b><br />
+        <span id="etapaTitulo">bola</span><br />
+        <small id="etapaSub"></small>
+        <p id="etapaConcepto" class="nota"></p>
+        <b>valores del api:</b>
+        <pre id="csharpOut">...</pre>
+        <b>Paleta de color:</b>
+        <div id="paleta" class="paleta"></div>
+        <small id="colorNombre">color: rojo</small>
+        <div id="ctrlAlpha" class="ctrl-extra" hidden>
+          <b>Alpha (transparencia):</b>
+          <input type="range" id="alphaSlider" min="0" max="100" value="50" />
+          <small id="alphaValor">alpha = 0.50</small>
+        </div>
+        <small id="statusText">cargando</small>
+      </div>
+
+      <div class="panel panel-teoria">
+        <b>Como se aplica la teoria</b>
+        <p class="tema-label">Tema:</p>
+        <p id="teoriaTema" class="tema">—</p>
+        <p class="tema-label">Formula / concepto:</p>
+        <pre id="teoriaFormula" class="formula">—</pre>
+        <p id="teoriaExplica" class="explica">—</p>
+        <hr class="sep" />
+        <p class="tema-label"><b>Teoria → Codigo → Pantalla</b></p>
+        <pre id="teoriaLive" class="live">...</pre>
+        <p id="teoriaVes" class="ves">Observa el modelo 3D a la izquierda.</p>
+      </div>
+
+      <nav class="dock" id="dock"></nav>
+    </div>
+
+    <!-- Three.js se carga desde /vendor (no hace falta internet) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js",
+          "three/addons/": "/vendor/addons/"
+        }
+      }
+    </script>
+    <!-- Si app.js falla, el mensaje aparece en statusText -->
+    <script type="module">
+      import("/js/app.js").catch((err) => {
+        const st = document.getElementById("statusText");
+        if (st) st.textContent = "error JS: " + err.message;
+        console.error(err);
+      });
+    </script>
+  </body>
+</html>
